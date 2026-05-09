@@ -1,0 +1,141 @@
+1. Name and Course ID
+   Name: Devin Suskic, Rudy Rutiaga
+   Course ID: CS4318
+
+2. Group Contribution
+   Group Members:
+   - Rudy Rutiaga: Implemented operators, keywords, identifiers, error handling, column and line updaters
+
+   - Devin Suskic: Implemented string/character constants, integer constants, string processing, and regex
+
+3.  Commands to compile and run test cases on the scanner:
+
+    Compiles the scanner:
+    make clean; make
+
+    Run first set of test cases:
+    ./obj/scanner < test_one.txt
+
+    Run second set of test cases:
+    ./obj/scanner < test_two.txt
+
+
+4. Test Examples
+
+   test_one.txt : Comprehensive scanner test (Inlcuded in zip)
+   Purpose: Ensure the scanner correctly identifies all token types including keywords, 
+   identifiers, operators, integers, characters, strings, and punctuation.
+
+  
+
+   test_one.txt : 
+________________________________________________________________
+   int main(void){
+    int x = 0;
+    char c = 'a';
+    string s = "hello world";
+    if(x <= 10){
+        x++;
+        return 0;
+    } else {
+        x--;
+    }
+    while(x != 5){
+        x = x + 1;
+    }
+    /* 
+    this is a comment
+    */
+
+    // this is also a comment
+    
+    int y = 42;
+    if(x == y && y >= 10 || x < 3){
+        return 1;
+    }
+    string t = "escape\nnewline\ttab\\backslash\"quote";
+    char b = 'Z';
+    int arr[10];
+    arr[0] = x % 3;
+    return x @ y;
+}
+------------------------------------------------------------------
+Output Snippet:
+
+<KEYWORD, int> : (1:1)
+<ID, main> : (1:5)
+<PUNCTUATION, (> : (1:9)
+<KEYWORD, void> : (1:10)
+<PUNCTUATION, )> : (1:14)
+<PUNCTUATION, {> : (1:15)
+<KEYWORD, int> : (2:5)
+<ID, x> : (2:9)
+<OPERATOR, => : (2:11)
+<INTEGER, 0> : (2:13)
+<PUNCTUATION, ;> : (2:14)
+<KEYWORD, char> : (3:5)
+<ID, c> : (3:10)
+<OPERATOR, => : (3:12)
+<CHARACTER, 'a'> : (3:14)
+<PUNCTUATION, ;> : (3:17)
+<KEYWORD, string> : (4:5)
+<ID, s> : (4:12)
+<OPERATOR, => : (4:14)
+<STRING, "hello world"> : (4:16)
+
+
+   test_two.txt : Error handling test (Inlcuded in zip)
+   Purpose: Test that the scanner properly detects and reports illegal tokens, 
+   unterminated strings, and errors.
+
+   test_two.txt :
+------------------------------------------------------------------------------
+    007
+    00
+    01
+    123abc
+    5test
+    "bad escape \b here"
+    "another bad \x escape"
+    "unterminated string
+    "spans
+    multiple lines"
+    intmain
+    ifelse
+    returning
+    voiding
+    ""
+    "just escapes \n\t\\\""
+    ===
+    ++=
+    !!=
+    'a''b''1'
+    /* multi
+    line
+    comment */ int
+    // comment at end
+    /* unterminated comment
+    this is lost
+--------------------------------------------------------------------------
+    Output Snippet:
+
+    
+<ERROR, Illegal token> : (1:1)
+<ERROR, Illegal token> : (2:1)
+<ERROR, Illegal token> : (3:1)
+<ERROR, Illegal token> : (4:1)
+<ERROR, Illegal token> : (5:1)
+<ERROR, Unrecognized escape character in String> : (6:1)
+<ERROR, Unrecognized escape character in String> : (7:1)
+<ERROR, Unterminated string constant> : (8:1)
+<ERROR, Unterminated string constant> : (9:1)
+<ID, multiple> : (10:1)
+<ID, lines> : (10:10)
+<ERROR, Unterminated string constant> : (10:15)
+<ID, intmain> : (11:1)
+<ID, ifelse> : (12:1)
+<ID, returning> : (13:1)
+<ID, voiding> : (14:1)
+<STRING, ""> : (15:1)
+<STRING, "just escapes 
+        \""> : (16:1)

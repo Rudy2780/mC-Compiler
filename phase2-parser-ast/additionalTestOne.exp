@@ -1,0 +1,29 @@
+program
+  declList
+    decl
+      funDecl
+        funcTypeName
+          typeSpecifier,int
+          identifier,add
+        formalDeclList
+          formalDecl
+            typeSpecifier,int
+            identifier,a
+          formalDecl
+            typeSpecifier,int
+            identifier,b
+        funBody
+          statementList
+            returnStmt
+              addExpr
+                var
+                  identifier,a
+                addop,+
+                var
+                  identifier,b
+
+
+SYMBOL TABLE:
+30: int :add()
+87: int add:a
+88: int add:b

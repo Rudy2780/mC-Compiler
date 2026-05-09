@@ -1,0 +1,29 @@
+int main(void){
+    int x = 0;
+    char c = 'a';
+    string s = "hello world";
+    if(x <= 10){
+        x++;
+        return 0;
+    } else {
+        x--;
+    }
+    while(x != 5){
+        x = x + 1;
+    }
+    /* 
+    this is a comment
+    */
+
+    // this is also a comment
+    
+    int y = 42;
+    if(x == y && y >= 10 || x < 3){
+        return 1;
+    }
+    string t = "escape\nnewline\ttab\\backslash\"quote";
+    char b = 'Z';
+    int arr[10];
+    arr[0] = x % 3;
+    return x @ y;
+}

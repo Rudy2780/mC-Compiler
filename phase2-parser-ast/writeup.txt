@@ -1,0 +1,101 @@
+1. Rudy Rutiaga, Devin Suskic — CS 4318: Compiler Construction
+
+2. Group Contributions:
+   - Rudy Rutiaga: Implemented tree.c (maketree, maketreeWithVal, addChild, printAst)
+     and contributed to parser.y grammar rules for expressions and statements.
+   - Devin Suskic: Implemented strtab.c (ST_insert, ST_lookup) and contributed to
+     parser.y grammar rules for declarations and program structure.
+
+3. Test Examples:
+
+   Test Example 1:
+   Input:
+      int add(int a, int b){
+          return a + b;
+      }
+
+   Expected Output:
+      program
+        declList
+          decl
+            funDecl
+              funcTypeName
+                typeSpecifier,int
+                identifier,add
+              formalDeclList
+                formalDecl
+                  typeSpecifier,int
+                  identifier,a
+                formalDecl
+                  typeSpecifier,int
+                  identifier,b
+              funBody
+                statementList
+                  returnStmt
+                    addExpr
+                      var
+                        identifier,a
+                      addop,+
+                      var
+                        identifier,b
+      SYMBOL TABLE:
+      30: int :add()
+      87: int add:a
+      88: int add:b
+
+   This test demonstrates a function declaration with multiple parameters
+   and a return statement containing an additive expression with two variables.
+   It tests formalDeclList, formalDecl, returnStmt, addExpr, and var nodes.
+
+   Test Example 2:
+   Input:
+      int x;
+      void main(){
+          int y;
+          if(x < 10)
+              y = x * 2;
+      }
+
+   Expected Output:
+      program
+        declList
+          decl
+            varDecl
+              typeSpecifier,int
+              identifier,x
+          decl
+            funDecl
+              funcTypeName
+                typeSpecifier,void
+                identifier,main
+              funBody
+                statementList
+                  varDecl
+                    typeSpecifier,int
+                    identifier,y
+                  condStmt
+                    expression
+                      var
+                        identifier,x
+                      relop,<
+                      integer,10
+                    assignStmt
+                      var
+                        identifier,y
+                      term
+                        var
+                          identifier,x
+                        mulop,*
+                        integer,2
+      SYMBOL TABLE:
+      107: int main:y
+      242: void :main()
+      693: int :x
+
+   This test demonstrates a global variable declaration combined with a function
+   containing a local variable, a conditional statement with a relational expression,
+   and an assignment statement with a multiplicative expression. It tests interaction
+   between global and local scope, condStmt, expression, relop, assignStmt, and term nodes.
+
+4. No extra build instructions. Use the provided Makefile with:
+   make clean && make

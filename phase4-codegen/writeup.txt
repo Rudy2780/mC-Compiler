@@ -1,0 +1,15 @@
+1.  Name: Rudy Rutiaga (gnb30), Devin Suskic (ghh28)
+    Course: CS 4318 - Compiler Construction
+
+2.  Group Contributions
+
+    Rudy Rutiaga: 
+        Conditional and iterative statement code generation
+    Devin Suskic:
+        Expression and assignment code generation, stack frame setup
+
+3.  No special insturctions needed
+    Compile with: make clean; make
+    Run with: ./obj/mcc <source_file>.mC
+    Output assembly is written to <filename>.asm
+    Test with: spim -file <filename>.asm

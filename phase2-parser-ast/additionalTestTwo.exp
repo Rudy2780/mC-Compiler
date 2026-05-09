@@ -1,0 +1,38 @@
+program
+  declList
+    decl
+      varDecl
+        typeSpecifier,int
+        identifier,x
+    decl
+      funDecl
+        funcTypeName
+          typeSpecifier,void
+          identifier,main
+        funBody
+          statementList
+            varDecl
+              typeSpecifier,int
+              identifier,y
+            condStmt
+              expression
+                var
+                  identifier,x
+                relop,<
+                integer,10
+              compoundStmt
+                statementList
+                  assignStmt
+                    var
+                      identifier,y
+                    term
+                      var
+                        identifier,x
+                      mulop,*
+                      integer,2
+
+
+SYMBOL TABLE:
+107: int main:y
+242: void :main()
+693: int :x

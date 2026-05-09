@@ -1,0 +1,15 @@
+# Compiled output
+*.o
+*.out
+obj/
+*.asm
+
+# Mac junk
+.DS_Store
+__MACOSX/
+
+# Bison/Flex generated files
+lex.yy.c
+y.tab.c
+y.tab.h
+y.output

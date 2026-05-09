@@ -1,0 +1,26 @@
+007
+00
+01
+123abc
+5test
+"bad escape \b here"
+"another bad \x escape"
+"unterminated string
+"spans
+multiple lines"
+intmain
+ifelse
+returning
+voiding
+""
+"just escapes \n\t\\\""
+===
+++=
+!!=
+'a''b''1'
+/* multi
+line
+comment */ int
+// comment at end
+/* unterminated comment
+this is lost
