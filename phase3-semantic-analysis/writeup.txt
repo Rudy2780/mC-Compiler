@@ -1,0 +1,69 @@
+Name: Rudy Rutiaga (gnb30), Devin Suskic (ghh28)
+Course: CS 4318 - Compiler Construction
+
+--- Group Members and Contributions ---
+
+For this project we split the work pretty evenly between the two of us. We also
+got on a call together to integrate everything and debug issues that came up when
+combining our code.
+
+1. Group Contributions:
+   * Devin Suskic (ghh28): Implemented strtab.c (ST_insert, ST_lookup, new_scope, up_scope, add_param,
+    connect_params, print_sym_tab) and contributed to parser.y for scope management, undeclared/multiply declared checks, and parameter tracking.
+   * Rudy Rutiaga (gnb30): Implemented the second half of parser.y including type propagation through expressions,
+    array indexing checks, function call mismatch checks, type mismatch in assignments, and the eval_const helper function.
+
+--- Test Examples ---
+
+Test 1: Variable Shadowing
+
+int i;
+
+int shadowTest() {
+    int i;
+    i;
+}
+
+Expected output:
+Compilation finished.
+
+This test shows that declaring a local variable with the same name as a global
+does not trigger a multiply declared error. The local i inside shadowTest()
+shadows the global i but they are in different scopes so it should compile
+cleanly. This demonstrates that our ST_insert only checks the current scope
+when looking for duplicates.
+
+---
+
+Test 2: Multiple Error Types Together
+
+int add(int a, int b) {
+    int result;
+    result = a + b;
+    return result;
+}
+
+int main() {
+    int x;
+    char c;
+    x = add(c, 1);
+    x = mystery;
+}
+
+Expected output:
+error: line 10: Argument type mismatch in function call.
+error: line 11: Undeclared variable
+Compilation finished.
+
+This test fires two different kinds of errors. On line 10 we call add() with a
+char as the first argument but add expects an int, so we get an argument type
+mismatch. On line 11 we use mystery which was never declared anywhere so we get
+an undeclared variable error. This shows that multiple semantic checks can catch
+different errors in the same program.
+
+--- Build Instructions ---
+
+Nothing special here, just use the provided Makefile as is.
+
+    make clean && make
+    ./obj/mcc [--ast] [--sym] input.mC
